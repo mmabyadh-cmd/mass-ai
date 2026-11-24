@@ -1,0 +1,13 @@
+pyttsx3
+SpeechRecognition
+requests
+beautifulsoup4
+wikipedia
+psutil
+pyautogui
+pillow
+opencv-python
+pyserial
+paho-mqtt
+python-dotenv
+pywhatkit
