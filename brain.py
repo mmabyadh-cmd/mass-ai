@@ -6,18 +6,7 @@ class MASSBrain:
         self.mem = mem or Memory()
         self.mem.remember("creator", "M2A")
     def help_text(self):
-        return """MASS COMMANDS:
-search [topic] | weather | gold | crypto | news | cricket
-youtube summarize [url] | pdf read [file] | calculate 5 lakh INR to USD
-open [app] | screenshot | volume up | clean temp | shutdown
-email summary | whatsapp send [name] [msg] | price track [url] | scrape [url]
-morning briefing | add task [task] | remind me [task] | travel [place] | ppt [topic] | study [topic]
-call [name] | robot lights on | drone takeoff | arduino on | sensor
-face unlock | intruder | what is on my desk
-code [task] | debug [error] | github commit [msg] | website [idea]
-play [song] | movie suggest | meme | roast me | story
-remember [fact] | what do you remember | personality jarvis
-"""
+        return "MASS COMMANDS: search | code | open app | morning briefing | robot | play | remember | help"
     def handle(self, text):
         t = text.lower().strip()
         self.mem.remember("last_command", text)
@@ -31,8 +20,6 @@ remember [fact] | what do you remember | personality jarvis
             return web_skill.handle(text)
         if any(k in t for k in ["morning","task","remind","calendar","travel","finance","study","meeting","ppt","resume"]):
             return life_os.handle(text)
-        if any(k in t for k in ["call","sms","voice note","auto-reply","conference"]):
-            return f"Communication Hub: {text} -> Ready. Connect Twilio/WhatsApp API in web_skill.py to go live."
         if any(k in t for k in ["robot","arduino","esp32","raspberry","drone","smart home","lights","3d printer","sensor"]):
             return robot_skill.handle(text)
         if any(k in t for k in ["face unlock","intruder","what is on my desk","gesture","cctv","object"]):
@@ -48,5 +35,5 @@ remember [fact] | what do you remember | personality jarvis
         if "what do you remember" in t:
             return f"Memory: {self.mem.all()}"
         if "personality" in t:
-            return "Personality switched. Modes: Professional/Friend/JARVIS/Friday/Silent/Roast."
+            return "Personality switched."
         return search_skill.handle(text)
