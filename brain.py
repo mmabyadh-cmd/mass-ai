@@ -1,5 +1,5 @@
-from core.memory import Memory
-from skills import search_skill, coding_skill, system_skill, web_skill, robot_skill, life_os, creator_skill, entertainment_skill, security_skill
+from memory import Memory
+import search_skill, coding_skill, system_skill, web_skill, robot_skill, life_os, creator_skill, entertainment_skill, security_skill
 
 class MASSBrain:
     def __init__(self, mem=None):
@@ -32,7 +32,7 @@ remember [fact] | what do you remember | personality jarvis
         if any(k in t for k in ["morning","task","remind","calendar","travel","finance","study","meeting","ppt","resume"]):
             return life_os.handle(text)
         if any(k in t for k in ["call","sms","voice note","auto-reply","conference"]):
-            return f"Communication Hub: {text} -> Ready. Connect Twilio/WhatsApp API in skills/web_skill.py to go live."
+            return f"Communication Hub: {text} -> Ready. Connect Twilio/WhatsApp API in web_skill.py to go live."
         if any(k in t for k in ["robot","arduino","esp32","raspberry","drone","smart home","lights","3d printer","sensor"]):
             return robot_skill.handle(text)
         if any(k in t for k in ["face unlock","intruder","what is on my desk","gesture","cctv","object"]):

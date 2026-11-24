@@ -1,11 +1,10 @@
-from config import INTRO
-from core.brain import MASSBrain
-from core.voice import speak
-from core.memory import Memory
+from brain import MASSBrain
+from voice import speak
+from memory import Memory
 
 def main():
     print("="*60)
-    print(INTRO)
+    print("I am MASS, M2A's Autonomous Support System, built by M2A.")
     print("Type 'help' | 'menu' | 'exit'")
     print("="*60)
     mem = Memory()

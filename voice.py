@@ -4,7 +4,6 @@ try:
 except Exception as e:
     _engine = None
     print("Voice engine not ready:", e)
-
 def speak(text):
     print(f"[VOICE] {text}")
     if _engine:
@@ -13,7 +12,6 @@ def speak(text):
             _engine.runAndWait()
         except:
             pass
-
 def listen():
     try:
         import speech_recognition as sr
