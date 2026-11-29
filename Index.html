@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mass AI - Your Personal AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d1117;color:#e6edf3}
+a{color:#58a6ff}.top{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d}
+.logo{font-size:28px;font-weight:900}.logo span{color:#a371f7}.badge{background:#238636;padding:4px 10px;border-radius:20px;font-size:12px}
+.hero{padding:32px 20px;text-align:center}.hero h1{font-size:36px;margin:8px 0}.hero p{color:#8b949e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0 20px 20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px}.card h3{margin:0 0 8px}.card p{color:#8b949e;font-size:14px;line-height:1.5}
+.btn{display:inline-block;background:#a371f7;color:#fff;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700;margin-top:10px}
+.btn2{background:#21262d;color:#fff;border:1px solid #30363d}.live{padding:14px 20px;background:#161b22;margin:0 20px 20px;border-radius:12px;border:1px solid #30363d}
+input,select,textarea{width:100%;background:#0d1117;border:1px solid #30363d;color:#fff;padding:11px;border-radius:10px;margin-top:8px}
+#chat{height:280px;overflow:auto;background:#0d1117;border:1px solid #30363d;border-radius:12px;padding:12px;margin-top:10px}
+.msg{margin:8px 0;padding:10px 12px;border-radius:12px;max-width:88%}.me{background:#1f6feb;margin-left:auto}.ai{background:#21262d}
+pre{background:#0d1117;border:1px solid #30363d;padding:10px;border-radius:10px;overflow:auto;font-size:13px}
+#sideTab{position:fixed;right:0;top:50%;transform:translateY(-50%);background:#a371f7;color:#fff;border:0;border-radius:14px 0 0 14px;padding:14px 10px;cursor:pointer;font-weight:900;z-index:9999;box-shadow:0 0 20px rgba(0,0,0,.4)}
+#panel{position:fixed;right:0;top:0;width:min(430px,100%);height:100%;background:#0d1117;border-left:1px solid #30363d;z-index:9998;display:none;flex-direction:column}
+#panel.open{display:flex}.phead{padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d}
+.small{font-size:12px;color:#8b949e}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{background:#21262d;border:1px solid #30363d;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+</style></head>
+<body>
+<button id="sideTab" onclick="togglePanel()">◀ M<br>Mass AI</button>
+<div id="panel">
+<div class="phead"><div><b>Mass AI</b> <span style="color:#3fb950">● Live • Offline • Free</span><div class="small" id="clock"></div></div><button class="btn btn2" onclick="togglePanel()">Minimize ▶</button></div>
+<div style="padding:14px;overflow:auto">
+<div class="small">General Info • <span id="date"></span> • Storage &lt; 2 MB • Battery Saver ON • No background usage</div>
+<div class="chips"><span class="chip" onclick="ask('Create a project')">Create Project</span><span class="chip" onclick="ask('Fix my bug')">Fix Bug</span><span class="chip" onclick="ask('Write README')">Write README</span><span class="chip" onclick="ask('Write tests')">Write Tests</span><span class="chip" onclick="ask('Review my code')">Review Code</span><span class="chip" onclick="ask('Make PR description')">Make PR</span></div>
+<div id="chat"><div class="msg ai">Hi! I'm Mass AI — 100% free, offline, no API. Type or speak. Ask me to create, fix, explain, write README, tests, PR, anything.</div></div>
+<textarea id="q" rows="2" placeholder="Type anything... e.g. Create a todo app in Python"></textarea>
+<button class="btn" onclick="send()">Send ➤</button>
+<button class="btn btn2" onclick="voice()">🎤 Speak</button>
+<button class="btn btn2" onclick="speakLast()">🔊 Speak Reply</button>
+<div style="margin-top:14px"><b>Live GitHub Repos</b><div class="small">Original data from github.com/mmabyadh-cmd</div><button class="btn btn2" onclick="loadRepos()">Load Live Repos</button><div id="repos"></div></div>
+</div></div>
+
+<div class="top"><div class="logo">MASS <span>AI</span></div><div><span class="badge">● PUBLIC • LIVE • FREE</span></div></div>
+<div class="hero"><h1>Your Personal AI for ALL Works</h1><p>Built by M²A • Works side-by-side • Speak anytime • Small tab on side • Offline + Online • No API • No cost</p>
+<button class="btn" onclick="togglePanel()">Open Mass AI Tab →</button> <a href="https://github.com/mmabyadh-cmd/mass-ai" target="_blank"><button class="btn btn2">View on GitHub</button></a></div>
+<div class="grid">
+<div class="card"><h3>💬 AI Chat</h3><p>Ask anything. Create projects, fix bugs, write README, tests, PRs.</p></div>
+<div class="card"><h3>🎤 Voice</h3><p>Click mic, speak whenever you want. It types + answers + speaks back.</p></div>
+<div class="card"><h3>💻 Code</h3><p>Python, JS, React, HTML. Full structure + copyable code.</p></div>
+<div class="card"><h3>🐙 GitHub Live</h3><p>Real repos, real data. Click Load Live Repos below.</p></div>
+</div>
+<div class="live"><b>Try it here:</b><input id="q2" placeholder="e.g. Create a calculator app"><button class="btn" onclick="document.getElementById('q').value=document.getElementById('q2').value;togglePanel(true);send()">Ask Mass AI</button><div id="out"></div></div>
+<p style="text-align:center;color:#8b949e;padding-bottom:30px">Mass AI • Open Source • Made by Mohammed Abyadh • github.com/mmabyadh-cmd/mass-ai</p>
+<script>
+function togglePanel(force){let p=document.getElementById('panel');if(force)p.classList.add('open');else p.classList.toggle('open')}
+function updateClock(){let d=new Date();document.getElementById('clock').innerText=d.toLocaleString();document.getElementById('date').innerText=d.toDateString()}setInterval(updateClock,1000);updateClock();
+let last='';
+function brain(q){q=q.toLowerCase();if(q.includes('todo')||q.includes('calculator')||q.includes('project')||q.includes('create'))return "Here is your project:\\n\\n**Structure:**\\n- main.py\\n- README.md\\n\\n```python\\n# main.py - Your App\\nprint('Hello from Mass AI')\\n# Add your feature here\\n```\\n\\nWant me to make it bigger? Say 'make full version'";
+if(q.includes('bug')||q.includes('fix')||q.includes('error'))return "Paste your error. Quick fix checklist:\\n1. Check spelling / indent\\n2. Check import missing\\n3. Print the variable before crash\\n\\nSend me the error line and I will give exact fix.";
+if(q.includes('readme'))return "# Your Project\\n\\nBuilt with Mass AI.\\n\\n## Run\\n```\\npip install -r requirements.txt\\npython main.py\\n```\\n\\n## Features\\n- Free, Offline, No API";
+if(q.includes('test'))return "Test example:\\n```python\\ndef test_add():\\n    assert 1+1==2\\n```\\nRun: `pytest`";
+if(q.includes('review'))return "Review checklist:\\n- No hardcoded passwords\\n- Add comments\\n- Handle errors with try/except\\n- Keep functions small";
+if(q.includes('pr')||q.includes('pull'))return "**PR Title:** Add Mass AI feature\\n\\n**Description:** What changed, why, how to test.";
+if(q.includes('hello')||q.includes('hi'))return "Hi! I'm here. What do you want to build today? Try: 'Create a project' or 'Fix my bug'";
+return "Got it: '"+q+"'.\\n\\nI can help with:\\n- Create a project (say what app)\\n- Fix bug (paste error)\\n- Write README / Tests / PR\\n- Explain any code\\n\\nTell me more detail and I will build it step by step."}
+function addMsg(t,cls){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg '+cls;d.innerText=t;c.appendChild(d);c.scrollTop=c.scrollHeight}
+function send(){let i=document.getElementById('q');let q=i.value.trim();if(!q)return;addMsg(q,'me');let a=brain(q);last=a;addMsg(a,'ai');document.getElementById('out').innerHTML='<pre>'+a+'</pre>';i.value=''}
+function ask(t){document.getElementById('q').value=t;send()}
+function voice(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){alert('Voice needs Chrome on laptop. Type for now.');return}let R=new (window.SpeechRecognition||window.webkitSpeechRecognition)();R.lang='en-IN';R.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;send()};R.start()}
+function speakLast(){if(last)speechSynthesis.speak(new SpeechSynthesisUtterance(last.slice(0,300)))}
+async function loadRepos(){let el=document.getElementById('repos');el.innerHTML='Loading live...';try{let r=await fetch('https://api.github.com/users/mmabyadh-cmd/repos?sort=updated');let j=await r.json();el.innerHTML=j.map(x=>`<div style="border:1px solid #30363d;padding:10px;border-radius:10px;margin-top:8px"><b>${x.name}</b> <span class="small">${x.language||''} • ⭐ ${x.stargazers_count}</span><br><span class="small">${x.description||''}</span><br><a href="${x.html_url}" target="_blank">Open Repo →</a></div>`).join('')}catch(e){el.innerHTML='No internet now. Showing offline mode. Your repos will load when online.'}}
+</script></body></html>
